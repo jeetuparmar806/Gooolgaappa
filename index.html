@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Golgappa 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* 🔑 MAIN CARD */
+.card{
+  position:relative;
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  z-index:1000;
+}
+
+h1{color:#ff3366;}
+p{font-size:16px;}
+
+button{
+  font-size:16px;
+  padding:12px 22px;
+  margin:6px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff3366;
+  color:white;
+}
+
+.escape{
+  background:#eee;
+  position:absolute;
+  z-index:900;
+}
+
+/* FLOATING GOLGAPPE */
+.golgappa{
+  position:absolute;
+  bottom:0;
+  font-size:22px;
+  animation:float 4s linear forwards;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-100vh);opacity:0}
+}
+
+/* FIREWORKS */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+
+/* FINAL LETTER */
+#letter{
+  display:none;
+  font-size:18px;
+  color:#ff3366;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card" id="card">
+  <h1>Golgappa 💖</h1>
+  <p>Will you be my Valentine? 🥰</p>
+
+  <button id="yes">Yes 💕</button>
+
+  <button class="escape" onmouseover="move(this)">No 😝</button>
+  <button class="escape" onmouseover="move(this)">Not now 🙈</button>
+  <button class="escape" onmouseover="move(this)">Never 😜</button>
+</div>
+
+<div class="card" id="letter">
+  💌 <br><br>
+  Golgappa,  
+  you are my smile, my chaos, my favourite feeling.  
+  Thank you for saying YES 💖  
+  <br><br>
+  — Yours 💕
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c9c9e8c43.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ESCAPE BUTTONS */
+function move(btn){
+  btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+  btn.style.top=Math.random()*(window.innerHeight-100)+"px";
+}
+
+/* FLOATING GOLGAPPE */
+setInterval(()=>{
+  let g=document.createElement("div");
+  g.className="golgappa";
+  g.innerHTML="🥟";
+  g.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(g);
+  setTimeout(()=>g.remove(),4000);
+},400);
+
+/* YES FLOW */
+document.getElementById("yes").onclick=()=>{
+  if(confirm("Are you sure? 😳💖")){
+    document.getElementById("music").play();
+    startFireworks();
+    setTimeout(bigFireworks,2000);
+    setTimeout(()=>{
+      document.getElementById("card").style.display="none";
+      document.getElementById("letter").style.display="block";
+    },4000);
+  }
+};
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+
+function fire(x,y,count){
+  for(let i=0;i<count;i++){
+    particles.push({
+      x,y,
+      vx:(Math.random()-0.5)*6,
+      vy:(Math.random()-0.5)*6,
+      life:60
+    });
+  }
+}
+
+function startFireworks(){
+  setInterval(()=>{
+    fire(Math.random()*canvas.width,Math.random()*canvas.height/2,30);
+  },600);
+}
+
+function bigFireworks(){
+  fire(canvas.width/2,canvas.height/2,200);
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.life--;
+    ctx.fillStyle="white";
+    ctx.fillRect(p.x,p.y,2,2);
+    if(p.life<=0)particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
